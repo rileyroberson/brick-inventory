@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brick Inventory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="stud"></span>
+        <span class="stud"></span>
+        <h1>Brick Inventory</h1>
+      </div>
+      <div class="api-key-wrap">
+        <label for="apiKey">🔑 API Key</label>
+        <input type="password" id="apiKey" placeholder="sk-ant-..." autocomplete="off" />
+        <button id="saveKey" class="btn btn-sm">Save</button>
+      </div>
+    </div>
+    <div class="stud-bar" aria-hidden="true">
+      <span class="stud" style="--c:#e3000b"></span>
+      <span class="stud" style="--c:#f5cd2f"></span>
+      <span class="stud" style="--c:#006db7"></span>
+      <span class="stud" style="--c:#00a650"></span>
+      <span class="stud" style="--c:#e3000b"></span>
+      <span class="stud" style="--c:#f5cd2f"></span>
+      <span class="stud" style="--c:#006db7"></span>
+      <span class="stud" style="--c:#00a650"></span>
+      <span class="stud" style="--c:#e3000b"></span>
+      <span class="stud" style="--c:#f5cd2f"></span>
+      <span class="stud" style="--c:#006db7"></span>
+      <span class="stud" style="--c:#00a650"></span>
+      <span class="stud" style="--c:#e3000b"></span>
+      <span class="stud" style="--c:#f5cd2f"></span>
+      <span class="stud" style="--c:#006db7"></span>
+      <span class="stud" style="--c:#00a650"></span>
+      <span class="stud" style="--c:#e3000b"></span>
+      <span class="stud" style="--c:#f5cd2f"></span>
+      <span class="stud" style="--c:#006db7"></span>
+      <span class="stud" style="--c:#00a650"></span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Upload Zone -->
+    <section class="upload-section">
+      <div id="dropZone" class="drop-zone">
+        <div class="drop-inner">
+          <div class="drop-icon">📷</div>
+          <p class="drop-label">Drop a photo of your bricks here</p>
+          <p class="drop-sub">or click to browse</p>
+          <input type="file" id="fileInput" accept="image/*" hidden />
+        </div>
+        <img id="preview" class="preview-img" alt="Preview" hidden />
+      </div>
+      <div class="upload-actions">
+        <button id="analyzeBtn" class="btn btn-primary" disabled>
+          <span class="btn-icon">🔍</span> Analyze Bricks
+        </button>
+        <button id="clearBtn" class="btn btn-ghost" hidden>✕ Clear</button>
+      </div>
+    </section>
+
+    <!-- Status / spinner -->
+    <div id="status" class="status" hidden>
+      <div class="spinner"></div>
+      <span id="statusText">Analyzing image…</span>
+    </div>
+
+    <!-- Error banner -->
+    <div id="errorBanner" class="error-banner" hidden>
+      <span id="errorText"></span>
+      <button id="dismissError">✕</button>
+    </div>
+
+    <!-- Results -->
+    <section id="resultsSection" class="results-section" hidden>
+      <div class="results-header">
+        <h2>Inventory <span id="totalBadge" class="badge"></span></h2>
+        <div class="results-actions">
+          <button id="addRowBtn" class="btn btn-sm btn-ghost">＋ Add Row</button>
+          <button id="pdfBtn" class="btn btn-primary">📄 Download PDF</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="inventoryTable">
+          <thead>
+            <tr>
+              <th>Color</th>
+              <th>Shape / Type</th>
+              <th>Size</th>
+              <th>Qty</th>
+              <th>Notes</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="inventoryBody">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Your API key is sent directly to Anthropic and is never stored by this app beyond your current session.</p>
+    <p><a href="https://console.anthropic.com" target="_blank" rel="noopener">Get an API key →</a></p>
+  </footer>
+
+  <!-- jsPDF + autoTable via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
